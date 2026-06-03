@@ -130,6 +130,7 @@ Prefer Python 3.12 for the venv. Plain `uv venv` may pick a newer Python and bre
 | MCP Inspector (browser UI) | `mcp dev mcp_server.py` |
 | MCP server via MCP CLI | `mcp run mcp_server.py` |
 | Chat app without uv | `python main.py` |
+| Main Cmmasnds run | 'uv run main.py' | 'uv run mcp dev mcp_server.py'
 
 `mcp dev` requires Node.js (`npx` on your PATH). Install with Homebrew: `brew install node`.
 
