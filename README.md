@@ -93,6 +93,55 @@ Use the / prefix to execute commands defined in the MCP server:
 
 Commands will auto-complete when you press Tab.
 
+## Quick Reference
+
+Run these from the project root (`cli_mcp_project`). Use a normal terminal (not all environments support the interactive `>` prompt).
+
+### Environment
+
+```bash
+source ~/.zshrc   # load PATH if `uv` is not found
+source .venv/bin/activate
+```
+
+If `uv` was installed with `pip install --user uv`:
+
+```bash
+export PATH="$HOME/Library/Python/3.9/bin:$PATH"
+```
+
+### Setup
+
+| Task | Command |
+|------|---------|
+| Create virtualenv | `uv venv --python 3.12` |
+| Activate virtualenv | `source .venv/bin/activate` |
+| Install project | `uv pip install -e .` |
+
+Prefer Python 3.12 for the venv. Plain `uv venv` may pick a newer Python and break some dependencies on `uv run`.
+
+### Run
+
+| Task | Command |
+|------|---------|
+| Chat app (main entry point) | `uv run main.py` |
+| Test MCP client (lists tools) | `uv run mcp_client.py` |
+| MCP server only (stdio; waits for a client) | `uv run mcp_server.py` |
+| MCP Inspector (browser UI) | `mcp dev mcp_server.py` |
+| MCP server via MCP CLI | `mcp run mcp_server.py` |
+| Chat app without uv | `python main.py` |
+
+`mcp dev` requires Node.js (`npx` on your PATH). Install with Homebrew: `brew install node`.
+
+### Common mistakes
+
+| Wrong | Right |
+|-------|-------|
+| `mcp uv run main.py` | `uv run main.py` |
+| `mcp uv run mcp_server.py` | `mcp dev mcp_server.py` or `uv run mcp_server.py` |
+
+The `mcp` CLI does not have a `uv` subcommand. `mcp` and `uv` are separate tools.
+
 ## Development
 
 ### Adding New Documents
